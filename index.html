@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Regex Seismograph</title>
+    <meta name="description" content="Finds regular expressions that can freeze a program, and draws the backtracking that causes it." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3f6f1'/%3E%3Cpath d='M3 20h5l3-8 4 15 5-23 4 16h5' fill='none' stroke='%23b3261e' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header>
+      <h1>Regex Seismograph</h1>
+      <p>Some regular expressions freeze on the wrong input. Type one: this finds that input and draws what the engine does with it.</p>
+    </header>
+
+    <main>
+      <section class="editor" aria-label="Pattern">
+        <div class="field">
+          <span aria-hidden="true">/</span>
+          <input id="pattern" aria-label="Regular expression" aria-describedby="error" spellcheck="false" autocapitalize="off" autocomplete="off" />
+          <span aria-hidden="true">/</span>
+          <input id="flags" aria-label="Flags" placeholder="flags" maxlength="7" spellcheck="false" autocapitalize="off" autocomplete="off" />
+        </div>
+        <p id="error" role="alert"></p>
+        <div id="examples" role="group" aria-label="Examples"></div>
+      </section>
+
+      <div id="report" hidden>
+        <section class="verdict" aria-live="polite">
+          <div>
+            <h2 id="verdict"></h2>
+            <p id="summary"></p>
+          </div>
+          <div class="attack">
+            <h3 id="input-title"></h3>
+            <p id="input"></p>
+            <button id="copy" type="button">Copy as JavaScript</button>
+            <code id="snippet" hidden></code>
+          </div>
+        </section>
+
+        <section>
+          <div class="heading">
+            <h2>What the engine reads</h2>
+            <p class="legend"><span class="key forward"></span>Reading on <span class="key back"></span>Going back to retry</p>
+          </div>
+          <div class="paper">
+            <canvas id="trace" role="img"></canvas>
+            <div id="trace-tooltip" class="tooltip" hidden></div>
+          </div>
+          <div class="controls">
+            <label>Repeats <input id="repeats" type="range" min="1" max="10" /> <output id="repeats-value" for="repeats"></output></label>
+            <button id="replay" type="button">Replay</button>
+            <p id="trace-summary"></p>
+          </div>
+        </section>
+
+        <div class="columns">
+          <section>
+            <h2>Why</h2>
+            <p id="cause"></p>
+            <p id="fix"></p>
+            <div id="railroad" tabindex="0" role="group" aria-label="Diagram of the pattern"></div>
+            <ul id="notes"></ul>
+          </section>
+          <section>
+            <h2>In a real engine</h2>
+            <p>Everything above comes from this project's own matcher. This times your browser's built-in one on longer and longer inputs. It runs in a separate thread and stops after 3 seconds.</p>
+            <button id="run" class="primary" type="button">Run it in this browser</button>
+            <div id="chart"></div>
+            <p id="timing-summary" role="status"></p>
+            <details id="timing-details" hidden>
+              <summary>All measurements</summary>
+              <div id="timing-table"></div>
+            </details>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

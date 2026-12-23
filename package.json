@@ -1,0 +1,23 @@
+{
+  "name": "regex-seismograph",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds regular expressions that can freeze a program, and draws the backtracking that causes it.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
